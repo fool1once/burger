@@ -446,6 +446,37 @@ nav .wrap{height:48px;gap:6px}
 .note{font-size:12px}
 .bar{min-height:46px;padding:0 18px;font-size:14px;border-width:2.5px;box-shadow:3px 3px 0 var(--ink)}
 }
+/* ===== v15: richer Menu + Reviews backgrounds (mobile + desktop) ===== */
+.menu{position:relative;overflow:hidden;
+background:
+radial-gradient(520px 320px at 12% 0%,rgba(255,196,120,.34),transparent 70%),
+radial-gradient(560px 360px at 100% 100%,rgba(42,27,19,.30),transparent 70%),
+repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px),
+radial-gradient(circle at 2px 2px,rgba(42,27,19,.16) 2px,transparent 0) 0 0/24px 24px,
+var(--red)}
+.menu>.wrap{position:relative;z-index:1}
+/* cream scallops hanging from the section above */
+.menu::before{content:"";position:absolute;left:0;right:0;top:-1px;height:16px;z-index:0;background:radial-gradient(circle at 50% 0,var(--cream) 12px,transparent 13px) 0 0/26px 16px repeat-x}
+/* big faded food emoji */
+.menu::after{content:"🍔";position:absolute;right:-18px;bottom:70px;font-size:clamp(110px,16vw,210px);line-height:1;opacity:.13;rotate:-14deg;pointer-events:none;filter:grayscale(.2)}
+.reviews{position:relative;overflow:hidden;
+background:
+radial-gradient(520px 300px at 92% 0%,rgba(238,189,69,.20),transparent 70%),
+radial-gradient(520px 320px at 0% 100%,rgba(184,70,48,.28),transparent 70%),
+radial-gradient(circle at 2px 2px,rgba(251,242,222,.07) 1.5px,transparent 0) 0 0/22px 22px,
+var(--ink)}
+.reviews>.wrap{position:relative;z-index:1}
+/* red scallops hanging from the menu into the dark section */
+.reviews::before{content:"";position:absolute;left:0;right:0;top:-1px;height:18px;z-index:0;background:radial-gradient(circle at 50% 0,var(--red) 13px,transparent 14px) 0 0/28px 18px repeat-x}
+.reviews::after{content:"⭐";position:absolute;left:-24px;top:34%;font-size:clamp(110px,15vw,200px);line-height:1;opacity:.08;rotate:-12deg;pointer-events:none}
+@media(max-width:860px){
+.menu::before{height:12px;background-size:20px 12px;background-image:radial-gradient(circle at 50% 0,var(--cream) 9px,transparent 10px)}
+.reviews::before{height:13px;background-size:22px 13px;background-image:radial-gradient(circle at 50% 0,var(--red) 10px,transparent 11px)}
+.menu::after{font-size:96px;right:-14px;bottom:56px}
+.reviews::after{font-size:90px;left:-16px;top:46%}
+.reviews{padding-top:56px!important}
+.menu{padding-top:54px!important}
+}
 </style>
 </head>
 <body>
