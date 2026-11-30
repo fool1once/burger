@@ -548,6 +548,26 @@ var(--grn)}
 .vals div{font-size:clamp(18px,1.7vw,25px);gap:16px}
 .vals i{font-size:clamp(26px,2.4vw,36px)}
 }
+/* ===== v20: desktop uses the screen width (wider content + top bar) ===== */
+@media(min-width:861px){
+.wrap{max-width:min(1640px,100%);padding-left:clamp(32px,5vw,96px);padding-right:clamp(32px,5vw,96px)}
+nav .wrap{height:76px}
+.logo{font-size:28px;padding:6px 18px}
+nav .links{gap:34px}nav .links a:not(.btn){font-size:18px}
+.acct,.cartbtn{min-height:50px;font-size:17px}
+.stick{padding-top:76px}.stage{height:calc(100svh - 76px)}
+html{scroll-padding-top:92px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.rg,.stp,.ng{gap:30px}
+}
+@media(min-width:1500px){
+body{font-size:19px}
+section.s{padding-top:clamp(96px,8vw,150px);padding-bottom:clamp(96px,8vw,150px)}
+.about p{font-size:21px;max-width:56ch}
+.hero p{font-size:22px;max-width:36ch}
+.stats div{padding:24px 20px}.stats span{font-size:16px}
+.rvc p{font-size:21px}.sc p{font-size:20px}.card p{font-size:18px}
+}
 </style>
 </head>
 <body>
