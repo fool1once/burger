@@ -529,11 +529,6 @@ var(--grn)}
 .tg{display:none}.hm{display:none}
 .tg{position:absolute;top:10px;right:14px;z-index:3;min-height:36px;padding:0 14px;border-radius:999px;border:2.5px solid var(--ink);background:var(--cream);font-weight:800;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
 .tg:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
-@media(min-width:861px){
-.stick{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr)}
-.stage::before{width:min(94%,90vh);box-shadow:12px 12px 0 var(--ink)}
-.c1{left:2%}.c2{right:2%}
-}
 @media(max-width:860px){
 .hero{height:auto}
 .stick{position:relative;top:auto;height:auto;min-height:100svh;overflow:hidden}
@@ -541,6 +536,17 @@ var(--grn)}
 .hd{display:none}.hm{display:inline}
 .tg{display:inline-flex;align-items:center}
 .hint{font-size:11.5px;padding:6px 14px;letter-spacing:.06em}
+}
+/* ===== v19: bigger owner card on desktop ===== */
+@media(min-width:861px){
+.ab{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
+.own{padding:clamp(40px,4.4vw,68px);border-radius:40px;box-shadow:16px 16px 0 var(--yel)}
+.own .av{width:clamp(96px,8.5vw,136px);height:clamp(96px,8.5vw,136px);font-size:clamp(38px,3.6vw,56px);margin-bottom:30px;border-width:4px}
+.own q{font-size:clamp(30px,3.3vw,48px);line-height:1.18;margin-bottom:24px}
+.own small{font-size:clamp(15px,1.3vw,19px)}
+.vals{gap:18px;margin-top:34px}
+.vals div{font-size:clamp(18px,1.7vw,25px);gap:16px}
+.vals i{font-size:clamp(26px,2.4vw,36px)}
 }
 </style>
 </head>
@@ -555,7 +561,7 @@ var(--grn)}
 <p>Thick patties, melted cheese and a toasted bun. Made to order at Don Zulueta.</p>
 <div class="acts"><a class="btn" href="#menu">View menu</a><a class="btn ghost" href="#visit">Find us</a></div>
 </div>
-<div class="stage"><canvas id="bc" aria-label="3D burger. Drag to turn it."></canvas><button class="tg" id="bt" type="button">Open up</button></div>
+<div class="stage"><canvas id="bc" aria-label="3D burger. Drag to turn it."></canvas></div>
 <div class="hint"><span class="hd">Scroll to take it apart</span><span class="hm">🤏 Pinch out to open it</span></div>
 </div></header>
 
@@ -1016,7 +1022,7 @@ sp+=((innerWidth<=860?pm:p)-sp)*.1;if(hintEl)hintEl.style.opacity=Math.max(0,1-s
 L.forEach((o,i)=>o.position.y=o.userData.b+i*e);
 const tot=H+(n-1)*e;G.position.y=-tot/2+.02;plate.position.y=-tot/2-.06;
 G.rotation.y=(RM?.6:t/5000)+sp*Math.PI*1.6+mx*.5+spin;G.rotation.z=my*.06;
-const asp=C.aspect,tn=2*Math.tan(.2618),dw=4.9/(tn*asp),dh=(tot+.9)/tn,d=innerWidth>860?Math.max(5,fit(tot,.94)):Math.max(Math.max(dw,dh)*1.04,fit(tot));
+const asp=C.aspect,tn=2*Math.tan(.2618),dw=4.9/(tn*asp),dh=(tot+.9)/tn,d=Math.max(Math.max(dw,dh)*1.04,fit(tot));
 C.position.set(0,d*.32,d*.95);C.lookAt(0,-.1,0);C.updateMatrixWorld(true);R.render(S,C)}
 requestAnimationFrame(frame)})();
 
